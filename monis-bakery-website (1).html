@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moni's Bakery — Baked with Passion. Made with Love.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cinzel:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brown:#4E2E1F;
+    --brown-dark:#2E1B12;
+    --brown-soft:#6B4530;
+    --cream:#F8F2E9;
+    --cream-soft:#FDFAF5;
+    --gold:#C9A227;
+    --gold-light:#E3C878;
+    --gold-dim:#c9a22733;
+    --shadow: 0 20px 50px -20px rgba(46,27,18,0.35);
+    --radius: 22px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Jost', sans-serif;
+    color:var(--brown-dark);
+    background:var(--cream-soft);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Playfair Display', serif; color:var(--brown-dark); font-weight:600;}
+  .script{font-family:'Great Vibes', cursive;}
+  .label{font-family:'Cinzel', serif; letter-spacing:3px; text-transform:uppercase; font-size:.72rem; color:var(--gold); font-weight:600;}
+  a{text-decoration:none; color:inherit;}
+  img{max-width:100%; display:block;}
+  ul{list-style:none;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 28px;}
+
+  /* subtle background wheat pattern */
+  .pattern-bg{
+    background-image:
+      radial-gradient(circle at 8% 12%, var(--gold-dim) 0, transparent 3%),
+      radial-gradient(circle at 92% 30%, var(--gold-dim) 0, transparent 3%),
+      radial-gradient(circle at 25% 80%, var(--gold-dim) 0, transparent 3%),
+      radial-gradient(circle at 75% 65%, var(--gold-dim) 0, transparent 3%),
+      radial-gradient(circle at 50% 95%, var(--gold-dim) 0, transparent 3%);
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Jost',sans-serif; font-weight:600; font-size:.92rem; letter-spacing:.5px;
+    padding:14px 30px; border-radius:100px; transition:.35s cubic-bezier(.2,.8,.2,1);
+    cursor:pointer; white-space:nowrap;
+  }
+  .btn-gold{ background:linear-gradient(135deg,var(--gold-light),var(--gold)); color:var(--brown-dark); box-shadow:0 12px 24px -8px rgba(201,162,39,.6);}
+  .btn-gold:hover{ transform:translateY(-3px); box-shadow:0 16px 30px -8px rgba(201,162,39,.75);}
+  .btn-outline{ border:1.5px solid var(--cream); color:var(--cream); background:rgba(255,255,255,.05); backdrop-filter:blur(6px);}
+  .btn-outline:hover{ background:rgba(255,255,255,.16); transform:translateY(-3px);}
+  .btn-dark{ background:var(--brown-dark); color:var(--cream);}
+  .btn-dark:hover{ background:var(--brown); transform:translateY(-2px);}
+  .btn-small{ padding:9px 18px; font-size:.78rem; border-radius:100px; border:1.5px solid var(--brown-dark); color:var(--brown-dark);}
+  .btn-small:hover{ background:var(--brown-dark); color:var(--cream);}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:500;
+    transition:.4s ease; padding:18px 0;
+  }
+  header.solid{ background:rgba(248,242,233,.92); backdrop-filter:blur(14px); box-shadow:0 6px 30px -12px rgba(46,27,18,.25); padding:10px 0;}
+  .navrow{ display:flex; align-items:center; justify-content:space-between; gap:20px;}
+  .brandmark{ display:flex; align-items:center; gap:12px;}
+  .brandmark img{ width:52px; height:52px; border-radius:50%; box-shadow:0 4px 14px rgba(46,27,18,.25);}
+  .brandmark .name{ font-family:'Great Vibes',cursive; font-size:1.9rem; line-height:1; color:var(--cream);}
+  header.solid .brandmark .name{ color:var(--brown-dark);}
+  .brandmark .sub{ font-family:'Cinzel',serif; font-size:.6rem; letter-spacing:3px; color:var(--gold-light); display:block; margin-top:2px;}
+  header.solid .brandmark .sub{color:var(--gold);}
+  nav.mainlinks{ display:flex; gap:28px; align-items:center;}
+  nav.mainlinks a{ font-size:.88rem; font-weight:500; color:var(--cream); position:relative; padding:4px 0;}
+  header.solid nav.mainlinks a{ color:var(--brown-dark);}
+  nav.mainlinks a::after{ content:''; position:absolute; bottom:-3px; left:0; width:0; height:1.5px; background:var(--gold); transition:.3s;}
+  nav.mainlinks a:hover::after{ width:100%;}
+  .navicons{ display:flex; align-items:center; gap:18px;}
+  .icon-btn{ position:relative; color:var(--cream); font-size:1.15rem; transition:.25s;}
+  header.solid .icon-btn{ color:var(--brown-dark);}
+  .icon-btn:hover{ color:var(--gold);}
+  .badge{ position:absolute; top:-8px; right:-10px; background:var(--gold); color:var(--brown-dark); font-size:.62rem; font-weight:700; width:17px; height:17px; border-radius:50%; display:flex; align-items:center; justify-content:center;}
+  .menu-toggle{ display:none; font-size:1.4rem; color:var(--cream); }
+  header.solid .menu-toggle{color:var(--brown-dark);}
+
+  /* ---------- Hero ---------- */
+  .hero{ position:relative; height:100vh; min-height:640px; overflow:hidden; }
+  .hero-slide{ position:absolute; inset:0; opacity:0; transition:opacity 1.4s ease; }
+  .hero-slide.active{ opacity:1; }
+  .hero-slide img{ width:100%; height:100%; object-fit:cover; transform:scale(1.08); animation:kenburns 9s ease-in-out forwards; }
+  @keyframes kenburns{ from{transform:scale(1.08);} to{transform:scale(1);} }
+  .hero-slide::before{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(30,17,10,.55) 0%, rgba(30,17,10,.35) 45%, rgba(30,17,10,.75) 100%);}
+  .hero-content{ position:relative; z-index:10; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 20px;}
+  .hero-content .label{ color:var(--gold-light); margin-bottom:18px; opacity:0; animation:riseIn .9s .2s forwards;}
+  .hero-content h1{ color:var(--cream); font-size:clamp(2.4rem,5.4vw,4.6rem); line-height:1.08; max-width:900px; opacity:0; animation:riseIn 1s .4s forwards;}
+  .hero-content p{ color:#f2e8d8; font-size:1.08rem; max-width:560px; margin:22px 0 34px; opacity:0; animation:riseIn 1s .6s forwards; font-weight:300;}
+  .hero-btns{ display:flex; gap:16px; flex-wrap:wrap; justify-content:center; opacity:0; animation:riseIn 1s .8s forwards;}
+  @keyframes riseIn{ from{opacity:0; transform:translateY(26px);} to{opacity:1; transform:translateY(0);} }
+  .hero-dots{ position:absolute; bottom:34px; left:50%; transform:translateX(-50%); display:flex; gap:10px; z-index:20;}
+  .hero-dots span{ width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.4); cursor:pointer; transition:.3s;}
+  .hero-dots span.active{ background:var(--gold); width:26px; border-radius:6px;}
+  .wheat-deco{ position:absolute; z-index:8; opacity:.5; pointer-events:none;}
+  .scroll-cue{ position:absolute; bottom:36px; right:44px; z-index:20; color:var(--cream); writing-mode:vertical-rl; font-family:'Cinzel',serif; letter-spacing:3px; font-size:.65rem; display:flex; align-items:center; gap:10px; opacity:.8;}
+  .scroll-cue .line{ width:1px; height:50px; background:var(--gold-light);}
+
+  /* ---------- section basics ---------- */
+  section{ padding:110px 0; position:relative;}
+  .sec-head{ text-align:center; max-width:640px; margin:0 auto 60px; }
+  .sec-head .label{ display:block; margin-bottom:14px;}
+  .sec-head h2{ font-size:clamp(1.9rem,3.4vw,2.7rem);}
+  .sec-head p{ color:var(--brown-soft); margin-top:16px; font-weight:300; font-size:1.02rem;}
+  .divider{ width:64px; height:2px; background:var(--gold); margin:22px auto 0; position:relative;}
+  .divider::before,.divider::after{ content:''; position:absolute; top:-3px; width:8px; height:8px; border-radius:50%; background:var(--gold);}
+  .divider::before{ left:-14px;} .divider::after{ right:-14px;}
+
+  /* ---------- categories ---------- */
+  .cat-scroll{ display:flex; gap:22px; overflow-x:auto; padding:10px 4px 26px; scroll-snap-type:x mandatory;}
+  .cat-scroll::-webkit-scrollbar{ height:6px;}
+  .cat-scroll::-webkit-scrollbar-thumb{ background:var(--gold-dim); border-radius:10px;}
+  .cat-card{ flex:0 0 220px; scroll-snap-align:start; border-radius:var(--radius); overflow:hidden; position:relative; height:280px; box-shadow:var(--shadow); cursor:pointer; transition:.4s;}
+  .cat-card:hover{ transform:translateY(-8px);}
+  .cat-card img{ width:100%; height:100%; object-fit:cover; transition:.6s;}
+  .cat-card:hover img{ transform:scale(1.12);}
+  .cat-card::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(30,17,10,.85) 100%);}
+  .cat-card span{ position:absolute; bottom:20px; left:20px; right:20px; color:var(--cream); font-family:'Playfair Display',serif; font-size:1.15rem; z-index:2; font-weight:600;}
+
+  /* ---------- products ---------- */
+  .filter-row{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:46px;}
+  .filter-pill{ padding:9px 22px; border-radius:100px; border:1px solid var(--gold-dim); font-size:.85rem; color:var(--brown-soft); transition:.3s;}
+  .filter-pill.active,.filter-pill:hover{ background:var(--brown-dark); color:var(--cream); border-color:var(--brown-dark);}
+  .prod-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(255px,1fr)); gap:30px;}
+  .prod-card{ background:var(--cream-soft); border-radius:var(--radius); overflow:hidden; box-shadow:0 14px 34px -18px rgba(46,27,18,.3); border:1px solid #eee0c9; transition:.4s; display:flex; flex-direction:column;}
+  .prod-card:hover{ transform:translateY(-6px); box-shadow:0 22px 44px -18px rgba(46,27,18,.4);}
+  .prod-img{ position:relative; height:220px; overflow:hidden;}
+  .prod-img img{ width:100%; height:100%; object-fit:cover; transition:.6s;}
+  .prod-card:hover .prod-img img{ transform:scale(1.1);}
+  .prod-tag{ position:absolute; top:14px; left:14px; background:var(--gold); color:var(--brown-dark); font-size:.68rem; font-weight:700; padding:5px 12px; border-radius:100px; letter-spacing:.5px;}
+  .wish-btn{ position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.85); display:flex; align-items:center; justify-content:center; font-size:1rem; color:var(--brown); transition:.25s; backdrop-filter:blur(4px);}
+  .wish-btn.active{ color:#c0392b;}
+  .wish-btn:hover{ transform:scale(1.1);}
+  .quick-view{ position:absolute; bottom:-46px; left:0; right:0; background:rgba(46,27,18,.88); color:var(--cream); text-align:center; padding:11px; font-size:.8rem; letter-spacing:1px; transition:.35s;}
+  .prod-card:hover .quick-view{ bottom:0;}
+  .prod-body{ padding:20px 20px 22px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .prod-body h4{ font-size:1.08rem;}
+  .prod-body .desc{ font-size:.83rem; color:var(--brown-soft); font-weight:300; line-height:1.5;}
+  .stars{ color:var(--gold); font-size:.78rem;}
+  .stars span.muted{ color:#ddd0b3;}
+  .weight-row{ display:flex; gap:7px; flex-wrap:wrap; margin-top:2px;}
+  .weight-pill{ padding:5px 12px; border:1px solid var(--gold-dim); border-radius:100px; font-size:.72rem; color:var(--brown-soft); transition:.2s;}
+  .weight-pill.sel{ background:var(--brown-dark); color:var(--cream); border-color:var(--brown-dark);}
+  .price-row{ display:flex; align-items:center; justify-content:space-between; margin-top:6px;}
+  .price{ font-family:'Playfair Display',serif; font-size:1.25rem; color:var(--brown-dark); font-weight:700;}
+  .old-price{ font-size:.82rem; color:#b6a488; text-decoration:line-through; margin-left:6px; font-weight:400;}
+  .qty-box{ display:flex; align-items:center; border:1px solid var(--gold-dim); border-radius:100px; overflow:hidden;}
+  .qty-box button{ width:28px; height:28px; font-size:1rem; color:var(--brown);}
+  .qty-box span{ width:26px; text-align:center; font-size:.85rem;}
+  .add-cart-btn{ width:100%; margin-top:8px; padding:12px; border-radius:100px; background:var(--brown-dark); color:var(--cream); font-size:.85rem; font-weight:600; letter-spacing:.6px; transition:.3s;}
+  .add-cart-btn:hover{ background:var(--gold); color:var(--brown-dark);}
+
+  /* ---------- customize cake ---------- */
+  .custom-section{ background:var(--brown-dark); color:var(--cream); border-radius:36px; margin:0 24px; overflow:hidden;}
+  .custom-inner{ display:grid; grid-template-columns:1fr 1fr; gap:0; align-items:stretch;}
+  .custom-img{ position:relative; min-height:460px;}
+  .custom-img img{ width:100%; height:100%; object-fit:cover;}
+  .custom-form{ padding:64px 56px;}
+  .custom-form .label{ color:var(--gold-light);}
+  .custom-form h2{ color:var(--cream); margin:14px 0 12px;}
+  .custom-form p.intro{ color:#e6d9c4; font-weight:300; margin-bottom:32px; font-size:.95rem;}
+  .form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;}
+  .form-grid.full{ grid-template-columns:1fr;}
+  .field label{ display:block; font-size:.72rem; letter-spacing:1px; text-transform:uppercase; color:var(--gold-light); margin-bottom:7px;}
+  .field select,.field input,.field textarea{
+    width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.06); color:var(--cream); font-family:inherit; font-size:.88rem;
+  }
+  .field select option{ color:#111;}
+  .field textarea{ resize:vertical; min-height:70px;}
+  .upload-box{ border:1.5px dashed rgba(255,255,255,.3); border-radius:14px; padding:20px; text-align:center; color:#d9c9ab; font-size:.83rem; cursor:pointer; transition:.3s;}
+  .upload-box:hover{ border-color:var(--gold); background:rgba(255,255,255,.04);}
+
+  /* ---------- why choose ---------- */
+  .why-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:26px;}
+  .why-card{ background:var(--cream-soft); border-radius:20px; padding:34px 22px; text-align:center; box-shadow:0 12px 30px -16px rgba(46,27,18,.25); transition:.35s; border:1px solid #f0e6cf;}
+  .why-card:hover{ transform:translateY(-6px); box-shadow:0 20px 36px -16px rgba(46,27,18,.35);}
+  .why-icon{ width:60px; height:60px; margin:0 auto 16px; border-radius:50%; background:radial-gradient(circle,var(--gold-light),var(--gold)); display:flex; align-items:center; justify-content:center; font-size:1.5rem;}
+  .why-card h4{ font-size:1rem; margin-bottom:6px;}
+  .why-card p{ font-size:.8rem; color:var(--brown-soft); font-weight:300;}
+
+  /* ---------- best sellers slider ---------- */
+  .bs-track-wrap{ overflow:hidden;}
+  .bs-track{ display:flex; gap:26px; animation:scrollLeft 32s linear infinite;}
+  .bs-track:hover{ animation-play-state:paused;}
+  @keyframes scrollLeft{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  .bs-card{ flex:0 0 240px; border-radius:18px; overflow:hidden; position:relative; height:300px; box-shadow:var(--shadow);}
+  .bs-card img{ width:100%; height:100%; object-fit:cover;}
+  .bs-card::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 50%,rgba(30,17,10,.85));}
+  .bs-card .bs-label{ position:absolute; bottom:16px; left:16px; right:16px; z-index:2; color:var(--cream);}
+  .bs-card .bs-label small{ color:var(--gold-light); font-family:'Cinzel',serif; letter-spacing:1.5px; font-size:.62rem;}
+  .bs-card .bs-label h4{ color:var(--cream); font-size:1.05rem; margin-top:4px;}
+
+  /* ---------- gallery ---------- */
+  .gallery-grid{ column-count:4; column-gap:18px;}
+  .gallery-grid img{ width:100%; border-radius:16px; margin-bottom:18px; cursor:pointer; transition:.4s; box-shadow:0 10px 26px -14px rgba(46,27,18,.35);}
+  .gallery-grid img:hover{ transform:scale(1.02); filter:brightness(1.05);}
+  .lightbox{ position:fixed; inset:0; background:rgba(20,12,8,.92); z-index:1000; display:none; align-items:center; justify-content:center; padding:40px;}
+  .lightbox.open{ display:flex;}
+  .lightbox img{ max-width:88vw; max-height:86vh; border-radius:14px;}
+  .lightbox-close{ position:absolute; top:30px; right:40px; color:var(--cream); font-size:2rem; cursor:pointer;}
+
+  /* ---------- about ---------- */
+  .about-grid{ display:grid; grid-template-columns:.85fr 1.15fr; gap:60px; align-items:center;}
+  .about-imgwrap{ position:relative;}
+  .about-imgwrap img{ border-radius:26px; box-shadow:var(--shadow);}
+  .about-badge{ position:absolute; bottom:-26px; right:-26px; width:130px; height:130px; border-radius:50%; background:var(--cream-soft); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; text-align:center; box-shadow:0 14px 30px -10px rgba(46,27,18,.4); padding:10px;}
+  .about-badge span{ font-family:'Playfair Display',serif; font-size:.78rem; line-height:1.35; color:var(--brown-dark);}
+  .about-text p{ color:var(--brown-soft); font-weight:300; line-height:1.85; margin-bottom:16px; font-size:.98rem;}
+  .about-text .quote-line{ font-family:'Playfair Display',serif; font-style:italic; color:var(--brown-dark); font-size:1.1rem; margin-top:22px; border-left:3px solid var(--gold); padding-left:18px;}
+
+  /* ---------- founder ---------- */
+  .founder-wrap{ background:var(--cream); border-radius:32px; padding:70px 60px; display:grid; grid-template-columns:auto 1fr; gap:56px; align-items:center;}
+  .founder-avatar{ width:190px; height:190px; border-radius:50%; background:radial-gradient(circle at 35% 30%,var(--gold-light),var(--brown)); display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); position:relative; flex-shrink:0;}
+  .founder-avatar span{ font-family:'Great Vibes',cursive; font-size:5rem; color:var(--cream);}
+  .founder-avatar::before{ content:''; position:absolute; inset:-10px; border:1.5px solid var(--gold); border-radius:50%;}
+  .founder-text .label{ margin-bottom:10px;}
+  .founder-text h2{ margin-bottom:4px;}
+  .founder-text .role{ color:var(--gold); font-size:.85rem; font-weight:500; margin-bottom:18px; display:block;}
+  .founder-text p{ color:var(--brown-soft); font-weight:300; line-height:1.8; font-size:.96rem;}
+  .founder-quote{ margin-top:20px; font-family:'Playfair Display',serif; font-style:italic; font-size:1.25rem; color:var(--brown-dark);}
+
+  /* ---------- testimonials ---------- */
+  .test-wrap{ max-width:760px; margin:0 auto; text-align:center; position:relative; min-height:260px;}
+  .test-card{ position:absolute; inset:0; opacity:0; transition:.6s ease; display:flex; flex-direction:column; align-items:center;}
+  .test-card.active{ opacity:1; position:relative;}
+  .test-avatar{ width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg,var(--gold-light),var(--gold)); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-weight:700; color:var(--brown-dark); margin-bottom:20px; font-size:1.2rem;}
+  .test-card .stars{ margin-bottom:16px; font-size:.95rem;}
+  .test-card p.quote{ font-family:'Playfair Display',serif; font-style:italic; font-size:1.25rem; color:var(--brown-dark); line-height:1.6; max-width:600px;}
+  .test-card .who{ margin-top:20px; font-weight:600; font-size:.9rem;}
+  .test-card .who small{ display:block; font-weight:300; color:var(--brown-soft); font-size:.78rem; margin-top:2px;}
+  .test-dots{ display:flex; gap:8px; justify-content:center; margin-top:30px;}
+  .test-dots span{ width:8px; height:8px; border-radius:50%; background:var(--gold-dim); cursor:pointer;}
+  .test-dots span.active{ background:var(--gold); width:22px; border-radius:6px; transition:.3s;}
+
+  /* ---------- branches ---------- */
+  .branch-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:0; border-radius:28px; overflow:hidden; box-shadow:var(--shadow);}
+  .branch-info{ background:var(--brown-dark); color:var(--cream); padding:56px 50px;}
+  .branch-info h3{ color:var(--cream); font-size:1.4rem; margin-bottom:6px;}
+  .branch-info .addr{ color:#e6d9c4; font-weight:300; margin:14px 0 22px; font-size:.92rem; line-height:1.7;}
+  .branch-row{ display:flex; gap:14px; align-items:flex-start; margin-bottom:16px; font-size:.88rem; color:#e6d9c4; font-weight:300;}
+  .branch-row b{ color:var(--gold-light); font-weight:600;}
+  .branch-btns{ display:flex; gap:12px; margin-top:26px;}
+  .branch-map iframe{ width:100%; height:100%; min-height:420px; border:0; filter:sepia(.15) saturate(1.1);}
+
+  /* ---------- contact ---------- */
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  .contact-form{ background:var(--cream-soft); border-radius:26px; padding:44px; box-shadow:0 14px 34px -18px rgba(46,27,18,.25); border:1px solid #f0e6cf;}
+  .contact-form .field{ margin-bottom:16px;}
+  .contact-form label{ display:block; font-size:.72rem; text-transform:uppercase; letter-spacing:1px; color:var(--brown-soft); margin-bottom:7px;}
+  .contact-form input,.contact-form textarea{ width:100%; padding:13px 16px; border-radius:12px; border:1px solid var(--gold-dim); background:#fff; font-family:inherit; font-size:.9rem; color:var(--brown-dark);}
+  .contact-form textarea{ min-height:100px; resize:vertical;}
+  .contact-side h3{ margin-bottom:16px;}
+  .contact-side p{ color:var(--brown-soft); font-weight:300; margin-bottom:26px; line-height:1.7;}
+  .contact-item{ display:flex; gap:16px; align-items:flex-start; margin-bottom:22px;}
+  .contact-item .ic{ width:44px; height:44px; border-radius:50%; background:var(--gold-dim); display:flex; align-items:center; justify-content:center; color:var(--gold); flex-shrink:0; font-size:1.1rem;}
+  .contact-item b{ display:block; font-size:.92rem; margin-bottom:2px;}
+  .contact-item span{ font-size:.85rem; color:var(--brown-soft); font-weight:300;}
+  .social-row{ display:flex; gap:12px; margin-top:24px;}
+  .social-row a{ width:42px; height:42px; border-radius:50%; border:1px solid var(--gold-dim); display:flex; align-items:center; justify-content:center; color:var(--brown); transition:.3s;}
+  .social-row a:hover{ background:var(--brown-dark); color:var(--cream); border-color:var(--brown-dark);}
+
+  /* ---------- footer ---------- */
+  footer{ background:var(--brown-dark); color:var(--cream); padding:80px 0 30px;}
+  .foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:50px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,.1);}
+  .foot-brand .name{ font-family:'Great Vibes',cursive; font-size:2.1rem; color:var(--cream);}
+  .foot-brand p{ color:#cbb99e; font-weight:300; font-size:.88rem; margin:14px 0 20px; line-height:1.7;}
+  footer h5{ font-family:'Cinzel',serif; font-size:.78rem; letter-spacing:1.5px; color:var(--gold-light); margin-bottom:18px;}
+  footer ul li{ margin-bottom:11px;}
+  footer ul li a{ color:#d9c9ab; font-size:.87rem; font-weight:300; transition:.25s;}
+  footer ul li a:hover{ color:var(--gold-light); padding-left:4px;}
+  .newsletter-box{ display:flex; margin-top:14px; border-radius:100px; overflow:hidden; border:1px solid rgba(255,255,255,.2);}
+  .newsletter-box input{ flex:1; padding:12px 16px; border:0; background:transparent; color:var(--cream); font-family:inherit; font-size:.85rem;}
+  .newsletter-box button{ padding:0 20px; background:var(--gold); color:var(--brown-dark); font-weight:700;}
+  .foot-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:26px; font-size:.8rem; color:#b6a488; flex-wrap:wrap; gap:10px;}
+
+  /* ---------- floating elements ---------- */
+  .floating-wa{ position:fixed; bottom:28px; left:28px; z-index:400; width:58px; height:58px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.6rem; box-shadow:0 10px 26px -8px rgba(0,0,0,.4); animation:pulse 2.4s infinite;}
+  @keyframes pulse{ 0%,100%{box-shadow:0 10px 26px -8px rgba(37,211,102,.6);} 50%{box-shadow:0 10px 26px -8px rgba(37,211,102,1),0 0 0 10px rgba(37,211,102,.15);} }
+  .back-top{ position:fixed; bottom:28px; right:28px; z-index:400; width:50px; height:50px; border-radius:50%; background:var(--brown-dark); color:var(--cream); display:flex; align-items:center; justify-content:center; font-size:1.1rem; box-shadow:0 10px 26px -8px rgba(0,0,0,.4); opacity:0; pointer-events:none; transition:.3s;}
+  .back-top.show{ opacity:1; pointer-events:auto;}
+
+  /* ---------- offer popup ---------- */
+  .overlay{ position:fixed; inset:0; background:rgba(20,12,8,.7); z-index:900; display:none; align-items:center; justify-content:center; padding:20px;}
+  .overlay.open{ display:flex;}
+  .offer-modal{ background:var(--cream-soft); border-radius:26px; max-width:420px; width:100%; padding:44px 38px; text-align:center; position:relative; box-shadow:var(--shadow); border:2px solid var(--gold);}
+  .offer-modal .close-x{ position:absolute; top:16px; right:18px; font-size:1.3rem; color:var(--brown-soft); cursor:pointer;}
+  .offer-modal .ring{ width:70px; height:70px; border-radius:50%; margin:0 auto 16px; background:radial-gradient(circle,var(--gold-light),var(--gold)); display:flex; align-items:center; justify-content:center; font-size:1.7rem;}
+  .offer-modal h3{ margin-bottom:8px;}
+  .offer-modal p{ color:var(--brown-soft); font-weight:300; font-size:.9rem; margin-bottom:20px;}
+  .coupon{ display:flex; align-items:center; justify-content:center; gap:10px; border:1.5px dashed var(--gold); border-radius:100px; padding:10px 20px; margin-bottom:20px; font-family:'Cinzel',serif; letter-spacing:2px; color:var(--brown-dark); font-weight:600;}
+  .coupon button{ background:var(--gold); color:var(--brown-dark); padding:5px 12px; border-radius:100px; font-size:.7rem; font-weight:700;}
+
+  /* ---------- cart drawer ---------- */
+  .cart-drawer{ position:fixed; top:0; right:-420px; width:410px; max-width:92vw; height:100%; background:var(--cream-soft); z-index:950; box-shadow:-14px 0 40px rgba(0,0,0,.3); transition:.4s ease; display:flex; flex-direction:column;}
+  .cart-drawer.open{ right:0;}
+  .cart-head{ padding:24px 26px; border-bottom:1px solid var(--gold-dim); display:flex; justify-content:space-between; align-items:center;}
+  .cart-head h3{ font-size:1.15rem;}
+  .cart-items{ flex:1; overflow-y:auto; padding:20px 26px;}
+  .cart-item{ display:flex; gap:14px; margin-bottom:18px; align-items:center;}
+  .cart-item img{ width:64px; height:64px; border-radius:12px; object-fit:cover;}
+  .cart-item .ci-info{ flex:1;}
+  .cart-item .ci-info b{ font-size:.88rem; display:block;}
+  .cart-item .ci-info span{ font-size:.78rem; color:var(--brown-soft);}
+  .cart-item .remove{ color:#b0433a; font-size:.78rem;}
+  .cart-foot{ padding:22px 26px; border-top:1px solid var(--gold-dim);}
+  .cart-foot .total-row{ display:flex; justify-content:space-between; font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:16px;}
+  .empty-cart{ text-align:center; color:var(--brown-soft); font-size:.9rem; padding:60px 0; font-weight:300;}
+
+  /* ---------- utility / responsive ---------- */
+  .fade-up{ opacity:0; transform:translateY(30px); transition:.8s cubic-bezier(.2,.7,.2,1);}
+  .fade-up.in{ opacity:1; transform:translateY(0);}
+
+  @media(max-width:980px){
+    nav.mainlinks, .navicons .icon-btn.search-ic{ display:none;}
+    .menu-toggle{ display:block;}
+    .about-grid,.custom-inner,.founder-wrap,.branch-wrap,.contact-grid{ grid-template-columns:1fr;}
+    .why-grid{ grid-template-columns:repeat(2,1fr);}
+    .foot-grid{ grid-template-columns:1fr 1fr;}
+    .gallery-grid{ column-count:2;}
+    .founder-wrap{ text-align:center;}
+    .founder-avatar{ margin:0 auto;}
+  }
+  @media(max-width:600px){
+    section{ padding:70px 0;}
+    .why-grid{ grid-template-columns:1fr;}
+    .foot-grid{ grid-template-columns:1fr;}
+    .gallery-grid{ column-count:1;}
+    .custom-form{ padding:40px 26px;}
+    .founder-wrap{ padding:44px 26px;}
+    .branch-info{ padding:40px 26px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="siteHeader">
+  <div class="wrap navrow">
+    <div class="brandmark">
+      <img src="data:image/jpeg;base64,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" alt="Moni's Bakery logo">
+      <div>
+        <div class="name">Moni's</div>
+        <span class="sub">B A K E R Y</span>
+      </div>
+    </div>
+    <nav class="mainlinks">
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#customize">Custom Cakes</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#founder">Founder</a>
+      <a href="#branches">Branches</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="navicons">
+      <button class="icon-btn search-ic" title="Search">&#128269;</button>
+      <button class="icon-btn" id="wishBtn" title="Wishlist">&#9825;<span class="badge" id="wishCount">0</span></button>
+      <button class="icon-btn" id="cartBtn" title="Cart">&#128722;<span class="badge" id="cartCount">0</span></button>
+      <a href="#contact" class="btn btn-gold btn-small" style="padding:9px 20px; font-size:.78rem; display:none" id="orderNowBtn">Order Now</a>
+      <button class="icon-btn menu-toggle" id="menuToggle">&#9776;</button>
+    </div>
+  </div>
+  <div id="mobileMenu" style="display:none; background:var(--cream-soft); margin-top:14px; padding:20px 28px; border-radius:16px;">
+    <a href="#home" style="display:block;padding:8px 0;">Home</a>
+    <a href="#products" style="display:block;padding:8px 0;">Products</a>
+    <a href="#customize" style="display:block;padding:8px 0;">Custom Cakes</a>
+    <a href="#gallery" style="display:block;padding:8px 0;">Gallery</a>
+    <a href="#about" style="display:block;padding:8px 0;">About</a>
+    <a href="#founder" style="display:block;padding:8px 0;">Founder</a>
+    <a href="#branches" style="display:block;padding:8px 0;">Branches</a>
+    <a href="#contact" style="display:block;padding:8px 0;">Contact</a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div id="heroSlides"></div>
+  <div class="hero-content">
+    <span class="label">Baked Fresh Every Morning</span>
+    <h1>Freshly Baked Happiness,<br>Every Single Day</h1>
+    <p>Experience handcrafted cakes, artisan breads, pastries and desserts — made with premium ingredients and a whole lot of love, right here in Theppakulam.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn btn-gold">Shop Now</a>
+      <a href="#customize" class="btn btn-outline">Customize a Cake</a>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots"></div>
+  <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="pattern-bg" id="categories">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <span class="label">Explore</span>
+      <h2>Shop by Category</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="cat-scroll" id="catScroll"></div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section id="products">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <span class="label">Our Menu</span>
+      <h2>Freshly Baked, Just For You</h2>
+      <p>Every item below is baked in-house daily using premium ingredients — no outsourcing, ever.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="filter-row" id="filterRow"></div>
+    <div class="prod-grid" id="prodGrid"></div>
+  </div>
+</section>
+
+<!-- ===== CUSTOMIZE CAKE ===== -->
+<section id="customize">
+  <div class="wrap">
+    <div class="custom-section fade-up">
+      <div class="custom-inner">
+        <div class="custom-img">
+          <img src="https://images.pexels.com/photos/19600001/pexels-photo-19600001.jpeg?auto=compress&cs=tinysrgb&w=900&q=80" alt="Custom decorated cake" onerror="imgFallback(this,'🎂')">
+        </div>
+        <div class="custom-form">
+          <span class="label">Made Just For You</span>
+          <h2>Design Your Dream Cake</h2>
+          <p class="intro">From birthdays to weddings, tell us your vision and our bakers will bring it to life — flavor, shape, and message, exactly as you imagine.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label>Cake Type</label>
+              <select id="cakeType">
+                <option>Wedding Cake</option>
+                <option>Photo Cake</option>
+                <option>Kids Cake</option>
+                <option>Corporate Cake</option>
+                <option>Heart Shape Cake</option>
+                <option>Tier Cake</option>
+                <option>Designer Cake</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Flavor</label>
+              <select id="cakeFlavor">
+                <option>Belgian Chocolate</option>
+                <option>Red Velvet</option>
+                <option>Vanilla Bean</option>
+                <option>Butterscotch</option>
+                <option>Black Forest</option>
+                <option>Pineapple</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Weight</label>
+              <select id="cakeWeight">
+                <option>500g</option><option>1kg</option><option>2kg</option><option>3kg</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Delivery Date</label>
+              <input type="date" id="cakeDate">
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:16px;">
+            <label>Message on Cake</label>
+            <input type="text" placeholder="e.g. Happy Birthday Aarav!" id="cakeMsg">
+          </div>
+          <div class="field" style="margin-bottom:22px;">
+            <label>Reference Photo (optional)</label>
+            <div class="upload-box" id="uploadBox">&#128247; Click to upload a reference image</div>
+          </div>
+          <button class="btn btn-gold" id="addCustomCart" style="width:100%; justify-content:center;">Add Custom Cake to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="pattern-bg">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <span class="label">Our Promise</span>
+      <h2>Why Choose Moni's Bakery</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="why-grid" id="whyGrid"></div>
+  </div>
+</section>
+
+<!-- ===== BEST SELLERS ===== -->
+<section style="padding-bottom:90px;">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <span class="label">Customer Favorites</span>
+      <h2>Best Sellers</h2>
+      <div class="divider"></div>
+    </div>
+  </div>
+  <div class="bs-track-wrap">
+    <div class="bs-track" id="bsTrack"></div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <span class="label">A Feast for the Eyes</span>
+      <h2>Our Gallery</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="pattern-bg">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-imgwrap fade-up">
+        <img src="https://images.pexels.com/photos/4267969/pexels-photo-4267969.jpeg?auto=compress&cs=tinysrgb&w=800&q=80" alt="Fresh bakery bread" onerror="imgFallback(this,'🍞')">
+        <div class="about-badge"><span>Baked with Passion, Made with Love</span></div>
+      </div>
+      <div class="about-text fade-up">
+        <span class="label">Our Story</span>
+        <h2 style="margin:14px 0 20px;">Every Beautiful Journey Begins With a Dream</h2>
+        <p>Monisha grew up as her father's little princess, surrounded by love, care, and encouragement. She always wanted to build something of her own — not only to follow her passion for baking but also to become independent and make her family proud.</p>
+        <p>Her journey started in her home kitchen, where she spent countless hours baking cakes, breads, pastries, and desserts for family, friends, and neighbors. Every smile she received gave her the confidence to dream bigger.</p>
+        <p>With determination, she opened a small bakery in Theppakulam. The beginning wasn't easy — there were quiet days and moments when success felt far away. But instead of giving up, she kept learning, improving every recipe, and serving every customer with warmth and dedication.</p>
+        <p>Today, Moni's Bakery continues to grow with the dream of opening branches across the city, while preserving the same homemade taste, premium quality, and heartfelt service that started it all.</p>
+        <p class="quote-line">Every recipe tells a story. Every customer becomes family.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOUNDER ===== -->
+<section id="founder">
+  <div class="wrap">
+    <div class="founder-wrap fade-up">
+      <div class="founder-avatar"><span>M</span></div>
+      <div class="founder-text">
+        <span class="label">Meet the Baker</span>
+        <h2>Monisha</h2>
+        <span class="role">Founder &amp; Head Baker</span>
+        <p>Growing up as her father's little princess, Monisha always dreamed of creating something meaningful. She wanted to build a bakery that would make people smile while also making her family proud. Through passion, perseverance, and countless hours of baking, she transformed a simple dream into Moni's Bakery — a place where every product is handcrafted with care and every customer is welcomed like family.</p>
+        <p class="founder-quote">"Dream Big. Bake Fresh. Serve with Love."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="pattern-bg">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <span class="label">Kind Words</span>
+      <h2>What Our Customers Say</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="test-wrap" id="testWrap"></div>
+    <div class="test-dots" id="testDots"></div>
+  </div>
+</section>
+
+<!-- ===== BRANCHES ===== -->
+<section id="branches">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <span class="label">Visit Us</span>
+      <h2>Our Branch</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="branch-wrap fade-up">
+      <div class="branch-info">
+        <span class="label">Theppakulam</span>
+        <h3>Moni's Bakery — Main Store</h3>
+        <p class="addr">Theppakulam, Madurai District, Tamil Nadu, India<br>Serving fresh cakes, breads &amp; pastries daily to families across the city.</p>
+        <div class="branch-row">&#128337; <span><b>Store Timing:</b><br>Mon – Sun: 8:00 AM – 10:00 PM</span></div>
+        <div class="branch-row">&#128666; <span><b>Delivery Areas:</b><br>Theppakulam &amp; surrounding neighborhoods</span></div>
+        <div class="branch-row">&#128222; <span><b>Order Line:</b><br>+91 98765 43210</span></div>
+        <div class="branch-btns">
+          <a href="tel:+919876543210" class="btn btn-gold btn-small">Call Store</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Theppakulam+Madurai" target="_blank" class="btn btn-outline btn-small" style="color:var(--cream); border-color:var(--gold-light);">Get Directions</a>
+        </div>
+      </div>
+      <div class="branch-map">
+        <iframe src="https://www.google.com/maps?q=Theppakulam,Madurai,Tamil+Nadu&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="pattern-bg">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <span class="label">Get in Touch</span>
+      <h2>We'd Love to Hear From You</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid">
+      <form class="contact-form fade-up" id="contactForm">
+        <div class="form-grid">
+          <div class="field"><label>Name</label><input type="text" placeholder="Your name" required></div>
+          <div class="field"><label>Phone</label><input type="tel" placeholder="Your phone number" required></div>
+        </div>
+        <div class="field"><label>Email</label><input type="email" placeholder="you@email.com"></div>
+        <div class="field"><label>Message</label><textarea placeholder="Tell us about your order or query..."></textarea></div>
+        <button class="btn btn-gold" style="width:100%; justify-content:center;">Send Message</button>
+      </form>
+      <div class="contact-side fade-up">
+        <span class="label">Reach Us</span>
+        <h3 style="margin:12px 0 14px;">Let's Talk Cake</h3>
+        <p>Whether it's a birthday, wedding, or just a craving for something sweet — our team is here to help you order, customize, or find your nearest branch.</p>
+        <div class="contact-item"><div class="ic">&#128222;</div><div><b>Call Us</b><span>+91 98765 43210</span></div></div>
+        <div class="contact-item"><div class="ic">&#9993;</div><div><b>Email Us</b><span>hello@monisbakery.com</span></div></div>
+        <div class="contact-item"><div class="ic">&#128172;</div><div><b>WhatsApp</b><span>+91 98765 43210</span></div></div>
+        <div class="social-row">
+          <a href="#" title="Instagram">&#128247;</a>
+          <a href="#" title="Facebook">f</a>
+          <a href="#" title="WhatsApp">&#128172;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="name">Moni's Bakery</div>
+        <p>Baked with Passion. Made with Love. Freshly handcrafted cakes, breads &amp; pastries from our kitchen in Theppakulam to your table.</p>
+        <div class="social-row">
+          <a href="#">&#128247;</a><a href="#">f</a><a href="#">&#128172;</a>
+        </div>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#customize">Custom Cakes</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Opening Hours</h5>
+        <ul>
+          <li>Mon – Sat: 8:00 AM – 10:00 PM</li>
+          <li>Sunday: 9:00 AM – 9:00 PM</li>
+          <li>Custom Cake Pickup by appointment</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Newsletter</h5>
+        <ul><li style="color:#d9c9ab; font-weight:300;">Get fresh offers &amp; new flavor drops in your inbox.</li></ul>
+        <div class="newsletter-box">
+          <input type="email" placeholder="Your email">
+          <button id="subscribeBtn">Join</button>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Moni's Bakery. All rights reserved.</span>
+      <span>Baked with Passion. Made with Love. 🤎</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== FLOATING ===== -->
+<a href="https://wa.me/919876543210" target="_blank" class="floating-wa" title="Chat on WhatsApp">&#128172;</a>
+<button class="back-top" id="backTop" title="Back to top">&#8593;</button>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Your Cart</h3>
+    <button id="closeCart" style="font-size:1.3rem;">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="total-row"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <button class="btn btn-gold" style="width:100%; justify-content:center;" id="checkoutBtn">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightboxClose">&times;</span>
+  <img id="lightboxImg" src="" alt="Gallery preview">
+</div>
+
+<!-- ===== OFFER POPUP ===== -->
+<div class="overlay" id="offerOverlay">
+  <div class="offer-modal">
+    <span class="close-x" id="closeOffer">&times;</span>
+    <div class="ring">&#127874;</div>
+    <h3>Weekend Special!</h3>
+    <p>Get 15% off your first order online. Use the code below at checkout.</p>
+    <div class="coupon"><span>MONI15</span><button id="copyCoupon">Copy</button></div>
+    <button class="btn btn-gold" id="claimOffer" style="width:100%; justify-content:center;">Shop Now</button>
+  </div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+function pex(id){ return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200&q=80`; }
+const IMG = {
+  chocCake: pex(2144200),
+  redVelvet: pex(6133313),
+  croissant: pex(2135),
+  bread: pex(4267969),
+  cupcake: pex(5610323),
+  coffee: pex(851555),
+  cheesecake: pex(9820),
+  macaron: pex(239578),
+  donut: pex(680242),
+  cookies: pex(1626668),
+  weddingCake: pex(34596958),
+  birthdayCake: pex(19600001),
+  interior: pex(3341067),
+  breadShelf: pex(12097596),
+  photoCake: pex(19600001)
+};
+const EMOJI = {chocCake:"🍫",redVelvet:"🍰",croissant:"🥐",bread:"🍞",cupcake:"🧁",coffee:"☕",cheesecake:"🍮",macaron:"🌸",donut:"🍩",cookies:"🍪",weddingCake:"💍",birthdayCake:"🎂",interior:"🥖",breadShelf:"🍞",photoCake:"📷"};
+
+function imgFallback(el, emoji){
+  const box = document.createElement('div');
+  box.style.cssText = "width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.6rem;background:linear-gradient(135deg,#f0e2c4,#dcc38f);";
+  box.textContent = emoji || "🍰";
+  el.replaceWith(box);
+}
+function keyFromUrl(url){
+  for(const k in IMG){ if(IMG[k]===url) return k; }
+  return null;
+}
+function makeImg(url, alt, cls){
+  const key = keyFromUrl(url);
+  return `<img src="${url}" alt="${alt}" class="${cls||''}" loading="lazy" onerror="imgFallback(this,'${EMOJI[key]||'🍰'}')">`;
+}
+
+const categories = [
+  {name:"Birthday Cakes", img:IMG.birthdayCake},
+  {name:"Wedding Cakes", img:IMG.weddingCake},
+  {name:"Photo Cakes", img:IMG.photoCake},
+  {name:"Cupcakes & Muffins", img:IMG.cupcake},
+  {name:"Artisan Breads", img:IMG.bread},
+  {name:"Pastries & Croissants", img:IMG.croissant},
+  {name:"Cookies & Brownies", img:IMG.cookies},
+  {name:"Coffee & Beverages", img:IMG.coffee}
+];
+
+const products = [
+  {id:1, name:"Belgian Chocolate Truffle Cake", desc:"Rich dark chocolate layers with silky ganache.", price:899, old:1099, img:IMG.chocCake, tag:"Best Seller", cat:"Cakes", rating:5},
+  {id:2, name:"Classic Red Velvet Cake", desc:"Velvety layers with cream cheese frosting.", price:849, old:null, img:IMG.redVelvet, tag:"New", cat:"Cakes", rating:5},
+  {id:3, name:"Butter Croissant (Pack of 4)", desc:"Flaky, golden, baked fresh every morning.", price:249, old:null, img:IMG.croissant, tag:null, cat:"Pastries", rating:4},
+  {id:4, name:"Artisan Sourdough Loaf", desc:"Naturally leavened, crusty on the outside, soft within.", price:299, old:null, img:IMG.bread, tag:null, cat:"Breads", rating:5},
+  {id:5, name:"Vanilla Bean Cupcake Box", desc:"Box of 6 handcrafted vanilla bean cupcakes.", price:399, old:459, img:IMG.cupcake, tag:"Offer", cat:"Cupcakes", rating:4},
+  {id:6, name:"New York Cheesecake", desc:"Creamy baked cheesecake with a buttery biscuit base.", price:749, old:null, img:IMG.cheesecake, tag:null, cat:"Cakes", rating:5},
+  {id:7, name:"French Macarons (Box of 12)", desc:"Delicate almond shells with silky ganache filling.", price:599, old:null, img:IMG.macaron, tag:"Best Seller", cat:"Pastries", rating:5},
+  {id:8, name:"Assorted Donuts (Pack of 6)", desc:"Glazed, chocolate &amp; sprinkle-topped favorites.", price:329, old:null, img:IMG.donut, tag:null, cat:"Pastries", rating:4},
+  {id:9, name:"Choco Chip Cookies (Pack of 8)", desc:"Chewy centers, crisp edges, loaded with chocolate.", price:249, old:299, img:IMG.cookies, tag:"Offer", cat:"Cookies", rating:4}
+];
+
+const whyItems = [
+  {icon:"🌅", title:"Fresh Every Day", text:"Baked each morning, never stored."},
+  {icon:"👐", title:"Handmade", text:"Crafted by hand, not machines."},
+  {icon:"🌾", title:"Premium Ingredients", text:"Only the finest butter, cocoa & flour."},
+  {icon:"🎨", title:"Customized Cakes", text:"Designed exactly the way you imagine."},
+  {icon:"💰", title:"Affordable Luxury", text:"Premium quality, honest pricing."},
+  {icon:"💛", title:"Customer First", text:"Your satisfaction is our recipe."},
+  {icon:"🚴", title:"Fast Delivery", text:"Fresh to your doorstep, on time."},
+  {icon:"✨", title:"Made with Love", text:"Every bake carries a little heart."}
+];
+
+const bestSellers = [
+  {name:"Truffle Cake", img:IMG.chocCake, tag:"Cakes"},
+  {name:"Red Velvet", img:IMG.redVelvet, tag:"Cakes"},
+  {name:"Macarons", img:IMG.macaron, tag:"Pastries"},
+  {name:"Croissants", img:IMG.croissant, tag:"Breads"},
+  {name:"Cheesecake", img:IMG.cheesecake, tag:"Cakes"},
+  {name:"Cupcakes", img:IMG.cupcake, tag:"Cupcakes"},
+  {name:"Donuts", img:IMG.donut, tag:"Pastries"},
+];
+
+const galleryImgs = [IMG.interior, IMG.chocCake, IMG.croissant, IMG.breadShelf, IMG.cupcake, IMG.macaron, IMG.cheesecake, IMG.donut, IMG.weddingCake, IMG.cookies];
+
+const testimonials = [
+  {name:"Priya R.", loc:"Theppakulam", text:"The red velvet cake was the highlight of my daughter's birthday. Moist, beautifully decorated, and clearly made with real care.", rating:5},
+  {name:"Arjun S.", loc:"Madurai", text:"Ordered a custom photo cake for an anniversary — the design matched exactly what I asked for. Absolutely delicious too!", rating:5},
+  {name:"Kavya M.", loc:"Theppakulam", text:"Their sourdough is the best in the city. Crusty outside, soft inside — I order it every single week now.", rating:5},
+  {name:"Deepak N.", loc:"Madurai", text:"Fast delivery, fresh croissants, and the packaging felt genuinely premium. Moni's has become our go-to bakery.", rating:4},
+];
+
+/* ================= RENDER ================= */
+function starsHtml(n){
+  let s='';
+  for(let i=0;i<5;i++) s += i<n ? '★' : '<span class="muted">★</span>';
+  return s;
+}
+
+// Hero slides
+const heroKeys = ["chocCake","redVelvet","croissant","bread","cupcake","coffee"];
+const heroSlidesEl = document.getElementById('heroSlides');
+heroKeys.forEach((k,i)=>{
+  const div = document.createElement('div');
+  div.className = 'hero-slide' + (i===0 ? ' active' : '');
+  div.innerHTML = makeImg(IMG[k], 'Moni\\'s Bakery '+k);
+  heroSlidesEl.appendChild(div);
+});
+const dotsEl = document.getElementById('heroDots');
+heroKeys.forEach((_,i)=>{
+  const d = document.createElement('span');
+  if(i===0) d.classList.add('active');
+  d.onclick = ()=> showSlide(i);
+  dotsEl.appendChild(d);
+});
+let heroIdx = 0;
+function showSlide(i){
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dots span');
+  slides[heroIdx].classList.remove('active');
+  dots[heroIdx].classList.remove('active');
+  heroIdx = i % slides.length;
+  slides[heroIdx].classList.add('active');
+  dots[heroIdx].classList.add('active');
+}
+setInterval(()=> showSlide(heroIdx+1), 5200);
+
+// Categories
+const catScroll = document.getElementById('catScroll');
+categories.forEach(c=>{
+  const el = document.createElement('div');
+  el.className = 'cat-card';
+  el.innerHTML = makeImg(c.img, c.name) + `<span>${c.name}</span>`;
+  el.onclick = ()=> document.getElementById('products').scrollIntoView({behavior:'smooth'});
+  catScroll.appendChild(el);
+});
+
+// Filters
+const cats = ["All", ...new Set(products.map(p=>p.cat))];
+const filterRow = document.getElementById('filterRow');
+let activeCat = "All";
+cats.forEach(c=>{
+  const b = document.createElement('button');
+  b.className = 'filter-pill' + (c==='All' ? ' active' : '');
+  b.textContent = c;
+  b.onclick = ()=>{ activeCat = c;
+    document.querySelectorAll('.filter-pill').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderProducts();
+  };
+  filterRow.appendChild(b);
+});
+
+const wishlist = new Set();
+const cart = []; // {id, name, price, img, qty, weight}
+const prodState = {}; // per product selected weight/qty
+products.forEach(p=> prodState[p.id] = {weight:"500g", qty:1});
+
+function renderProducts(){
+  const grid = document.getElementById('prodGrid');
+  grid.innerHTML = '';
+  const list = activeCat==='All' ? products : products.filter(p=>p.cat===activeCat);
+  list.forEach(p=>{
+    const st = prodState[p.id];
+    const card = document.createElement('div');
+    card.className = 'prod-card';
+    card.innerHTML = `
+      <div class="prod-img">
+        ${makeImg(p.img, p.name)}
+        ${p.tag ? `<span class="prod-tag">${p.tag}</span>` : ''}
+        <button class="wish-btn ${wishlist.has(p.id)?'active':''}" data-id="${p.id}">&#9825;</button>
+        <div class="quick-view">Quick View</div>
+      </div>
+      <div class="prod-body">
+        <h4>${p.name}</h4>
+        <div class="stars">${starsHtml(p.rating)}</div>
+        <p class="desc">${p.desc}</p>
+        <div class="weight-row" data-wrow="${p.id}">
+          ${["250g","500g","1kg","2kg","3kg"].map(w=>`<span class="weight-pill ${st.weight===w?'sel':''}" data-w="${w}" data-id="${p.id}">${w}</span>`).join('')}
+        </div>
+        <div class="price-row">
+          <div><span class="price">₹${p.price}</span>${p.old?`<span class="old-price">₹${p.old}</span>`:''}</div>
+          <div class="qty-box" data-qbox="${p.id}">
+            <button data-act="dec" data-id="${p.id}">−</button>
+            <span data-qty="${p.id}">${st.qty}</span>
+            <button data-act="inc" data-id="${p.id}">+</button>
+          </div>
+        </div>
+        <button class="add-cart-btn" data-add="${p.id}">Add to Cart</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll('.wish-btn').forEach(btn=>{
+    btn.onclick = ()=>{
+      const id = +btn.dataset.id;
+      if(wishlist.has(id)){ wishlist.delete(id); btn.classList.remove('active'); }
+      else{ wishlist.add(id); btn.classList.add('active'); }
+      document.getElementById('wishCount').textContent = wishlist.size;
+    };
+  });
+  grid.querySelectorAll('.weight-pill').forEach(p=>{
+    p.onclick = ()=>{
+      const id = +p.dataset.id;
+      prodState[id].weight = p.dataset.w;
+      grid.querySelectorAll(`[data-wrow="${id}"] .weight-pill`).forEach(x=>x.classList.remove('sel'));
+      p.classList.add('sel');
+    };
+  });
+  grid.querySelectorAll('[data-act]').forEach(btn=>{
+    btn.onclick = ()=>{
+      const id = +btn.dataset.id;
+      const st = prodState[id];
+      if(btn.dataset.act==='inc') st.qty = Math.min(st.qty+1, 20);
+      else st.qty = Math.max(st.qty-1, 1);
+      grid.querySelector(`[data-qty="${id}"]`).textContent = st.qty;
+    };
+  });
+  grid.querySelectorAll('[data-add]').forEach(btn=>{
+    btn.onclick = ()=>{
+      const id = +btn.dataset.add;
+      const p = products.find(x=>x.id===id);
+      const st = prodState[id];
+      addToCart({id: id+"-"+st.weight, name:p.name, price:p.price, img:p.img, qty:st.qty, weight:st.weight});
+      btn.textContent = 'Added ✓';
+      setTimeout(()=> btn.textContent='Add to Cart', 1200);
+    };
+  });
+}
+renderProducts();
+
+// Why choose grid
+const whyGrid = document.getElementById('whyGrid');
+whyItems.forEach(w=>{
+  const el = document.createElement('div');
+  el.className = 'why-card fade-up';
+  el.innerHTML = `<div class="why-icon">${w.icon}</div><h4>${w.title}</h4><p>${w.text}</p>`;
+  whyGrid.appendChild(el);
+});
+
+// Best sellers (duplicated for seamless loop)
+const bsTrack = document.getElementById('bsTrack');
+[...bestSellers, ...bestSellers].forEach(b=>{
+  const el = document.createElement('div');
+  el.className = 'bs-card';
+  el.innerHTML = `${makeImg(b.img,b.name)}<div class="bs-label"><small>${b.tag}</small><h4>${b.name}</h4></div>`;
+  bsTrack.appendChild(el);
+});
+
+// Gallery
+const galleryGrid = document.getElementById('galleryGrid');
+galleryImgs.forEach(src=>{
+  const key = keyFromUrl(src);
+  const im = document.createElement('img');
+  im.src = src; im.loading='lazy'; im.alt='Moni\\'s Bakery gallery';
+  im.onerror = function(){ imgFallback(this, EMOJI[key]||'🍰'); };
+  im.onclick = ()=>{
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  };
+  galleryGrid.appendChild(im);
+});
+document.getElementById('lightboxClose').onclick = ()=> document.getElementById('lightbox').classList.remove('open');
+document.getElementById('lightbox').onclick = (e)=>{ if(e.target.id==='lightbox') e.currentTarget.classList.remove('open'); };
+
+// Testimonials
+const testWrap = document.getElementById('testWrap');
+const testDots = document.getElementById('testDots');
+testimonials.forEach((t,i)=>{
+  const initials = t.name.split(' ').map(w=>w[0]).join('');
+  const el = document.createElement('div');
+  el.className = 'test-card' + (i===0?' active':'');
+  el.innerHTML = `
+    <div class="test-avatar">${initials}</div>
+    <div class="stars">${starsHtml(t.rating)}</div>
+    <p class="quote">"${t.text}"</p>
+    <div class="who">${t.name}<small>${t.loc}</small></div>`;
+  testWrap.appendChild(el);
+  const d = document.createElement('span');
+  if(i===0) d.classList.add('active');
+  d.onclick = ()=> showTest(i);
+  testDots.appendChild(d);
+});
+let testIdx = 0;
+function showTest(i){
+  const cards = document.querySelectorAll('.test-card');
+  const dots = document.querySelectorAll('.test-dots span');
+  cards[testIdx].classList.remove('active');
+  dots[testIdx].classList.remove('active');
+  testIdx = i % cards.length;
+  cards[testIdx].classList.add('active');
+  dots[testIdx].classList.add('active');
+}
+setInterval(()=> showTest(testIdx+1), 5500);
+
+/* ================= CART ================= */
+function addToCart(item){
+  const existing = cart.find(c=>c.id===item.id);
+  if(existing) existing.qty += item.qty;
+  else cart.push(item);
+  renderCart();
+  document.getElementById('cartDrawer').classList.add('open');
+}
+function renderCart(){
+  const wrap = document.getElementById('cartItems');
+  const countEl = document.getElementById('cartCount');
+  const totalEl = document.getElementById('cartTotal');
+  const totalQty = cart.reduce((s,c)=>s+c.qty,0);
+  countEl.textContent = totalQty;
+  if(cart.length===0){
+    wrap.innerHTML = '<div class="empty-cart">Your cart is empty.<br>Time to add something delicious! 🍰</div>';
+    totalEl.textContent = '₹0';
+    return;
+  }
+  wrap.innerHTML = cart.map(c=>`
+    <div class="cart-item">
+      ${makeImg(c.img, c.name)}
+      <div class="ci-info">
+        <b>${c.name}</b>
+        <span>${c.weight||''} · Qty ${c.qty} · ₹${c.price*c.qty}</span><br>
+        <span class="remove" data-rm="${c.id}">Remove</span>
+      </div>
+    </div>`).join('');
+  const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  totalEl.textContent = '₹'+total;
+  wrap.querySelectorAll('[data-rm]').forEach(btn=>{
+    btn.onclick = ()=>{
+      const idx = cart.findIndex(c=>c.id===btn.dataset.rm);
+      if(idx>-1) cart.splice(idx,1);
+      renderCart();
+    };
+  });
+}
+renderCart();
+
+document.getElementById('cartBtn').onclick = ()=> document.getElementById('cartDrawer').classList.add('open');
+document.getElementById('closeCart').onclick = ()=> document.getElementById('cartDrawer').classList.remove('open');
+document.getElementById('checkoutBtn').onclick = ()=>{
+  if(cart.length===0){ alert('Your cart is empty — add something delicious first!'); return; }
+  alert('This is a design preview — hook up a payment gateway (UPI / Cards / COD) here to complete real checkout.');
+};
+
+// Custom cake add to cart
+document.getElementById('addCustomCart').onclick = ()=>{
+  const type = document.getElementById('cakeType').value;
+  const flavor = document.getElementById('cakeFlavor').value;
+  const weight = document.getElementById('cakeWeight').value;
+  addToCart({id:'custom-'+Date.now(), name:`Custom ${type} (${flavor})`, price:999, img:IMG.birthdayCake, qty:1, weight:weight});
+};
+document.getElementById('uploadBox').onclick = ()=>{
+  document.getElementById('uploadBox').textContent = '✓ Reference image attached';
+};
+
+// Wishlist icon (header) - just scroll to products
+document.getElementById('wishBtn').onclick = ()=> document.getElementById('products').scrollIntoView({behavior:'smooth'});
+
+/* ================= HEADER / NAV BEHAVIOR ================= */
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', ()=>{
+  if(window.scrollY > 60) header.classList.add('solid'); else header.classList.remove('solid');
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 700);
+});
+document.getElementById('backTop').onclick = ()=> window.scrollTo({top:0, behavior:'smooth'});
+
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+menuToggle.onclick = ()=>{ mobileMenu.style.display = mobileMenu.style.display==='none' ? 'block' : 'none'; };
+mobileMenu.querySelectorAll('a').forEach(a=> a.onclick = ()=> mobileMenu.style.display='none');
+
+/* ================= FADE UP ON SCROLL ================= */
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+},{threshold:.15});
+document.querySelectorAll('.fade-up').forEach(el=> obs.observe(el));
+
+/* ================= OFFER POPUP ================= */
+setTimeout(()=>{ document.getElementById('offerOverlay').classList.add('open'); }, 3200);
+document.getElementById('closeOffer').onclick = ()=> document.getElementById('offerOverlay').classList.remove('open');
+document.getElementById('claimOffer').onclick = ()=>{
+  document.getElementById('offerOverlay').classList.remove('open');
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+};
+document.getElementById('copyCoupon').onclick = (e)=>{
+  navigator.clipboard?.writeText('MONI15').catch(()=>{});
+  e.target.textContent = 'Copied!';
+  setTimeout(()=> e.target.textContent='Copy', 1500);
+};
+document.getElementById('offerOverlay').addEventListener('click', (e)=>{
+  if(e.target.id==='offerOverlay') e.currentTarget.classList.remove('open');
+});
+
+/* ================= CONTACT FORM ================= */
+document.getElementById('contactForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  alert('Thank you! Your message has been received — our team will get back to you shortly. 🤎');
+  e.target.reset();
+});
+document.getElementById('subscribeBtn').onclick = (e)=>{
+  e.preventDefault();
+  const input = e.target.previousElementSibling;
+  if(input.value){ e.target.textContent='Joined!'; input.value=''; setTimeout(()=>e.target.textContent='Join',1800); }
+};
+</script>
+</body>
+</html>
